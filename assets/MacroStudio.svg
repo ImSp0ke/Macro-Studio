@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>Macro Studio</title>
+  <defs>
+    <linearGradient id="tile" x1="0.2" y1="0" x2="0.75" y2="1">
+      <stop stop-color="#213e52"/>
+      <stop offset=".57" stop-color="#13263a"/>
+      <stop offset="1" stop-color="#0b1628"/>
+    </linearGradient>
+    <linearGradient id="edge" x2=".24" y2="1">
+      <stop stop-color="#75dcee"/>
+      <stop offset=".47" stop-color="#365678"/>
+      <stop offset="1" stop-color="#223957"/>
+    </linearGradient>
+    <linearGradient id="wave" gradientUnits="userSpaceOnUse" x1="46" y1="61" x2="198" y2="197">
+      <stop stop-color="#87ffed"/>
+      <stop offset=".4" stop-color="#3de0ff"/>
+      <stop offset="1" stop-color="#5285ff"/>
+    </linearGradient>
+    <linearGradient id="fold" x2="0" y2="1">
+      <stop stop-color="#0368bf" stop-opacity=".72"/>
+      <stop offset="1" stop-color="#0368bf" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="play" x2=".25" y2="1">
+      <stop stop-color="#fff"/>
+      <stop offset="1" stop-color="#c4f5ff"/>
+    </linearGradient>
+  </defs>
+  <rect x="5.5" y="5.5" width="245" height="245" rx="58" fill="url(#tile)" stroke="url(#edge)" stroke-width="3"/>
+  <path d="M54 185V70l74 58 74-58v115" fill="none" stroke="url(#wave)" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M37 70l34 27v68H37zM219 70l-34 27v68h34z" fill="url(#fold)"/>
+  <path d="M111 165q0-9 8-5l35 20q8 5 0 10l-35 20q-8 4-8-5z" fill="url(#play)"/>
+</svg>

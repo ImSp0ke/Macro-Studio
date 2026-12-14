@@ -12,7 +12,7 @@ use gpui_kit::{
     prelude::FluentBuilder,
     *,
 };
-use std::{cell::Cell, collections::BTreeSet, path::PathBuf, rc::Rc, time::Duration};
+use std::{cell::Cell, collections::BTreeSet, path::PathBuf, rc::Rc, sync::Arc, time::Duration};
 mod files;
 mod motion;
 mod timeline;
@@ -102,6 +102,7 @@ pub struct Studio {
     path: PathBuf,
     file_busy: bool,
     hovered: Option<ElementId>,
+    brand: Arc<Image>,
     engine: Engine,
     run: StudioState,
     record_mode: RecordMode,
@@ -216,6 +217,10 @@ impl Studio {
             path,
             file_busy: false,
             hovered: None,
+            brand: Arc::new(Image::from_bytes(
+                ImageFormat::Png,
+                include_bytes!(concat!(env!("OUT_DIR"), "/MacroStudio.png")).to_vec(),
+            )),
             engine,
             run: StudioState {
                 current: State::Idle,
@@ -728,16 +733,7 @@ impl Studio {
                     .h_full()
                     .gap(px(9.))
                     .window_control_area(WindowControlArea::Drag)
-                    .child(
-                        Row()
-                            .size(px(22.))
-                            .rounded(px(5.))
-                            .border_1()
-                            .border_color(rgb(0x315361))
-                            .bg(rgb(0x23353c))
-                            .justify_center()
-                            .child(Icon("audio-lines", ACCENT, 16.)),
-                    )
+                    .child(img(self.brand.clone()).size(px(24.)).flex_none())
                     .child(
                         Label("Macro Studio", TEXT)
                             .text_size(px(13.))
@@ -1151,14 +1147,7 @@ impl Studio {
                     .gap(px(10.))
                     .border_b_1()
                     .border_color(rgb(LINE))
-                    .child(
-                        Row()
-                            .size(px(32.))
-                            .justify_center()
-                            .bg(rgb(0x23353c))
-                            .rounded(px(7.))
-                            .child(Icon("audio-lines", ACCENT, 21.)),
-                    )
+                    .child(img(self.brand.clone()).size(px(36.)).flex_none())
                     .child(
                         Label("Macro Studio", TEXT)
                             .font_weight(FontWeight::SEMIBOLD)

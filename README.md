@@ -1,17 +1,25 @@
+<img src="assets/MacroStudio.svg" width="78" height="78" alt="Macro Studio icon">
+
 # Macro Studio
 
 Macro Studio is a Windows macro recorder and timeline editor built with Rust and GPUI. Switch between the compact controls and the full timeline with **Open editor** and **Mini mode**. Settings shows the author and the version built from `Cargo.toml`.
 
+## Download
+
+Get the Windows x64 ZIP from the [latest release](https://github.com/ImSp0ke/Macro-Studio/releases/latest). Extract the archive and run `MacroStudio.exe`. No installer is required. When upgrading, close Macro Studio before replacing the executable. Your local macro library is stored separately.
+
+If Windows reports a missing `VCRUNTIME140.dll`, install the [Microsoft Visual C++ v14 runtime for x64](https://aka.ms/vc14/vc_redist.x64.exe).
+
 ## Build and run
 
-Use the Rust MSVC toolchain with support for edition 2024, the Visual Studio C++ build tools and the Windows SDK, including `fxc.exe`. From a developer PowerShell session, run
+Use the Rust MSVC toolchain with support for edition 2024, the Visual Studio C++ build tools and the Windows SDK, including `fxc.exe` and `rc.exe`. From a developer PowerShell session, run
 
 ```powershell
 cargo build --release --locked
 .\target\release\macro-studio.exe
 ```
 
-The application embeds Roboto Flex and the icon assets. Keep [the font license](assets/OFL.txt) and [the icon license](assets/LICENSE-LUCIDE) with redistributed builds.
+The build renders [the app icon](assets/MacroStudio.svg) at ten sizes for Windows and uses the same artwork in the title bar and Settings. The application embeds Roboto Flex and the icon assets. Keep [the font license](assets/OFL.txt) and [the icon license](assets/LICENSE-LUCIDE) with redistributed builds.
 
 ## Recording and playback
 
