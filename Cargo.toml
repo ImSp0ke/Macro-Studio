@@ -1,0 +1,32 @@
+[package]
+name = "macro-studio"
+version = "0.1.0"
+edition = "2024"
+authors = ["Sp0ke"]
+license = "MIT"
+repository = "https://github.com/ImSp0ke/Macro-Studio"
+
+[dependencies]
+raw-window-handle = "0.6"
+gpui-kit = "=0.13.0"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+anyhow = "1"
+futures-channel = "0.3"
+same-file = "1"
+windows-sys = { version = "0.61", features = [
+ "Win32_Foundation", "Win32_UI_WindowsAndMessaging", "Win32_UI_Input_KeyboardAndMouse",
+ "Win32_UI_Input", "Win32_UI_HiDpi", "Win32_UI_Controls_Dialogs", "Win32_System_LibraryLoader",
+ "Win32_System_Threading", "Win32_System_Performance", "Win32_Media", "Win32_Graphics_Gdi",
+ "Win32_Storage_FileSystem", "Win32_Security", "Win32_System_Com"
+] }
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.dev]
+debug = 0
+
+[profile.release]
+opt-level = 2
+strip = true
