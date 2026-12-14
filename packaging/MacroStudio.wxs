@@ -1,0 +1,61 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
+     xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
+  <Package Name="Macro Studio" Manufacturer="Sp0ke" Version="$(var.Version)"
+           UpgradeCode="7B414730-4DC3-4B3E-AD15-4AF61A49EDF8"
+           Language="1033" InstallerVersion="500" Scope="perUser" Compressed="yes">
+    <MajorUpgrade Schedule="afterInstallInitialize"
+                  DowngradeErrorMessage="A newer version of Macro Studio is already installed." />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
+
+    <Icon Id="MacroStudio.exe" SourceFile="$(var.Icon)" />
+    <Property Id="ARPPRODUCTICON" Value="MacroStudio.exe" />
+    <Property Id="ARPHELPLINK" Value="https://github.com/ImSp0ke/Macro-Studio/issues" />
+    <Property Id="ARPURLINFOABOUT" Value="https://github.com/ImSp0ke/Macro-Studio" />
+    <Property Id="ARPURLUPDATEINFO" Value="https://github.com/ImSp0ke/Macro-Studio/releases/latest" />
+
+    <Property Id="INSTALLFOLDER" Secure="yes">
+      <RegistrySearch Id="PreviousInstallPath" Root="HKCU" Key="Software\Sp0ke\Macro Studio"
+                      Name="InstallPath" Type="raw" Bitness="always64" />
+    </Property>
+    <ui:WixUI Id="WixUI_InstallDir" InstallDirectory="INSTALLFOLDER" />
+    <WixVariable Id="WixUILicenseRtf" Value="$(var.Artwork)\License.rtf" />
+    <WixVariable Id="WixUIDialogBmp" Value="$(var.Artwork)\Dialog.bmp" />
+    <WixVariable Id="WixUIBannerBmp" Value="$(var.Artwork)\Banner.bmp" />
+
+    <StandardDirectory Id="LocalAppDataFolder">
+      <Directory Id="UserPrograms" Name="Programs">
+        <Directory Id="INSTALLFOLDER" Name="Macro Studio">
+          <Component Id="Application" Guid="742C055D-E07A-44D0-9D01-EE08FEB964E2">
+            <File Id="MacroStudioExe" Name="MacroStudio.exe" Source="$(var.Binary)" />
+            <RegistryValue Root="HKCU" Key="Software\Sp0ke\Macro Studio" Name="InstallPath"
+                           Type="string" Value="[INSTALLFOLDER]" KeyPath="yes" />
+            <RemoveFolder Id="RemoveInstallFolder" On="uninstall" />
+            <RemoveFolder Id="RemoveEmptyPrograms" Directory="UserPrograms" On="uninstall" />
+          </Component>
+          <Component Id="Licenses" Guid="2C76502B-F74D-452C-A93A-51F83FC8C2EC">
+            <File Source="$(var.Root)\LICENSE" />
+            <File Source="$(var.Root)\assets\OFL.txt" />
+            <File Source="$(var.Root)\assets\LICENSE-LUCIDE" />
+            <RegistryValue Root="HKCU" Key="Software\Sp0ke\Macro Studio" Name="Notices"
+                           Type="integer" Value="1" KeyPath="yes" />
+          </Component>
+        </Directory>
+      </Directory>
+    </StandardDirectory>
+
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Component Id="StartMenu" Guid="A399D74E-42E0-4F2D-94D1-0E494E4E8032">
+        <Shortcut Id="LaunchMacroStudio" Name="Macro Studio" Description="Record and edit macros"
+                  Target="[#MacroStudioExe]" WorkingDirectory="INSTALLFOLDER" Icon="MacroStudio.exe" />
+        <RegistryValue Root="HKCU" Key="Software\Sp0ke\Macro Studio" Name="StartMenu"
+                       Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+    </StandardDirectory>
+
+    <Feature Id="Main" Title="Macro Studio" Level="1">
+      <ComponentRef Id="Application" />
+      <ComponentRef Id="Licenses" />
+      <ComponentRef Id="StartMenu" />
+    </Feature>
+  </Package>
+</Wix>

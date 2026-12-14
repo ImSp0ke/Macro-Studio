@@ -2,3 +2,4 @@
 /dist/
 /.tools/
 *.log
+/.wix/

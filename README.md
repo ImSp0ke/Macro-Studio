@@ -6,7 +6,11 @@ Macro Studio is a Windows macro recorder and timeline editor built with Rust and
 
 ## Download
 
-Get the Windows x64 ZIP from the [latest release](https://github.com/ImSp0ke/Macro-Studio/releases/latest). Extract the archive and run `MacroStudio.exe`. No installer is required. When upgrading, close Macro Studio before replacing the executable. Your local macro library is stored separately.
+**[Install Macro Studio for Windows x64](https://github.com/ImSp0ke/Macro-Studio/releases/latest/download/MacroStudio-Setup-x64.msi)** · [Standalone EXE](https://github.com/ImSp0ke/Macro-Studio/releases/latest/download/MacroStudio.exe) · [All downloads and checksums](https://github.com/ImSp0ke/Macro-Studio/releases/latest)
+
+The MSI installs for the current user, adds a Start menu shortcut and supports upgrades, repair and uninstall. Close Macro Studio before upgrading. Uninstalling leaves your local library in place.
+
+For portable use, run `MacroStudio.exe` directly or extract the ZIP. When redistributing the standalone executable, include [LICENSES.txt](https://github.com/ImSp0ke/Macro-Studio/releases/latest/download/LICENSES.txt). The installer and EXE for v0.1.0 are unsigned.
 
 If Windows reports a missing `VCRUNTIME140.dll`, install the [Microsoft Visual C++ v14 runtime for x64](https://aka.ms/vc14/vc_redist.x64.exe).
 
@@ -20,6 +24,17 @@ cargo build --release --locked
 ```
 
 The build renders [the app icon](assets/MacroStudio.svg) at ten sizes for Windows and uses the same artwork in the title bar and Settings. The application embeds Roboto Flex and the icon assets. Keep [the font license](assets/OFL.txt) and [the icon license](assets/LICENSE-LUCIDE) with redistributed builds.
+
+## Build a Windows release
+
+Use PowerShell 7 on Windows x64 with the build tools above, WiX 5.0.2 and its matching UI extension. With `wix` on your PATH, run these commands from the repository root.
+
+```powershell
+wix extension add WixToolset.UI.wixext/5.0.2
+.\packaging\Build-Release.ps1
+```
+
+The script builds the locked Rust project and writes the MSI, standalone EXE, ZIP, ICO, license notices and SHA-256 manifest to `dist\v<version>\`. Use `-wix` and `-uiExtension` to provide explicit paths to the WiX executable and UI extension DLL. The script creates local files only. The installer uses a stable upgrade code to detect older installations.
 
 ## Recording and playback
 
